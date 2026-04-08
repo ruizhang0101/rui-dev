@@ -1,0 +1,14 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: llm-serving-timeout
+  namespace: 4f09399e-6991-4569-84fa-93c3594d1c2f
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: prod-stack-default-route-rule
+  timeout:
+    http:
+      requestTimeout: "300s"
+      connectionIdleTimeout: "600s"

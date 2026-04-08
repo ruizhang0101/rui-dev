@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: llm-client-timeout
+  namespace: envoy-gateway-system
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: eg
+    sectionName: https
+  timeout:
+    http:
+      requestReceivedTimeout: "300s"
+  http2:
+    initialStreamWindowSize: "1048576"
+    initialConnectionWindowSize: "2097152"
